@@ -25,4 +25,11 @@ public class TaskService {
     public List<Task> listTasks() {
         return taskRepository.findAll();
     }
+
+    public Task updateStatus(Long id, Task.TaskStatus newStatus) {
+        Task task = taskRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
+        task.setStatus(newStatus);
+        return taskRepository.save(task);
+    }
 }
